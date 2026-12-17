@@ -1,0 +1,55 @@
+version: 2
+
+models:
+  - name: stg_ciclos_flota
+    description: "Un registro por viaje de camión, tipado y sin duplicados."
+    columns:
+      - name: ciclo_id
+        description: "Identificador único del viaje."
+        data_tests: [unique, not_null]
+      - name: fecha
+        data_tests: [not_null]
+      - name: turno
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["A", "B"]
+      - name: material
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["mineral", "esteril"]
+      - name: toneladas
+        data_tests: [not_null]
+
+  - name: stg_estados_equipo
+    description: "Tramos de tiempo por estado de cada camión."
+    columns:
+      - name: estado
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values:
+                  ["operativo", "demora", "mantencion_programada", "falla"]
+      - name: minutos
+        data_tests: [not_null]
+
+  - name: stg_planta_turno
+    description: "Tratamiento por turno y concentradora, con cobre fino calculado."
+    columns:
+      - name: concentradora_id
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["LC", "LS", "OGP1"]
+      - name: cobre_fino_t
+        data_tests: [not_null]
+
+  - name: stg_plan_mensual
+    description: "Plan mensual por concentradora."
+    columns:
+      - name: mes
+        data_tests: [not_null]
+      - name: cobre_fino_plan_t
+        data_tests: [not_null]

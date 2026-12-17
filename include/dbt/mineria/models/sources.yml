@@ -1,0 +1,16 @@
+version: 2
+
+sources:
+  - name: bronze # nombre lógico de la fuente
+    database: MINERIA
+    schema: BRONZE
+    description: "Datos crudos cargados por mina_cargar_bronce (todo VARCHAR)."
+    tables:
+      - name: ciclos_flota
+        description: "Viajes de camiones (sistema de gestión de flota)."
+      - name: estados_equipo
+        description: "Tramos de tiempo por estado de cada camión."
+      - name: planta_turno
+        description: "Tratamiento por turno en cada concentradora."
+      - name: plan_mensual
+        description: "Plan (presupuesto) mensual por concentradora."
