@@ -1,0 +1,15 @@
+# Conexión de dbt a Snowflake. Usuario y clave NO se escriben aquí:
+# se leen de variables de entorno (env_var) que viven en el .env, ignorado por Git.
+mineria:
+  target: dev
+  outputs:
+    dev:
+      type: snowflake
+      account: aegqcqi-kb35541
+      user: "{{ env_var('DBT_SNOWFLAKE_USER') }}"
+      password: "{{ env_var('DBT_SNOWFLAKE_PASSWORD') }}"
+      role: ROL_AIRFLOW # mismo rol con permisos mínimos que usa Airflow
+      warehouse: WH_AIRFLOW
+      database: MINERIA
+      schema: SILVER # esquema por defecto
+      threads: 4 # cuántos modelos puede construir en paralelo

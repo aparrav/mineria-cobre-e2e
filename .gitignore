@@ -16,3 +16,7 @@ airflow.db
 
 **/.astro/dbt_metadata.json
 **/.astro/*manifest*.slim.json
+include/bronce/
+include/dbt/mineria/target/
+include/dbt/mineria/logs/
+include/dbt/mineria/dbt_packages/

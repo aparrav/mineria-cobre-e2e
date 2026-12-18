@@ -1,0 +1,17 @@
+# Configuración general del proyecto dbt
+name: mineria # nombre del proyecto
+version: "1.0.0"
+config-version: 2
+profile: mineria # qué conexión usar (definida en profiles.yml)
+
+model-paths: ["models"] # dónde están los modelos SQL
+macro-paths: ["macros"] # dónde están las macros (funciones Jinja reutilizables)
+
+models:
+  mineria:
+    silver: # models/silver/ ...
+      +schema: SILVER # ... en el esquema SILVER
+      +materialized: table
+    gold: # models/gold/ ...
+      +schema: GOLD # ... en el esquema GOLD
+      +materialized: table # tablas: Power BI las lee rápido
