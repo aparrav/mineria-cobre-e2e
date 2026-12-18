@@ -1,0 +1,182 @@
+table FCT_KPI_FLOTA
+	lineageTag: 6e869773-25ca-48fb-bb79-5cc195bed25c
+
+	measure 'Disponibilidad %' = DIVIDE ( SUM ( FCT_KPI_FLOTA[HORAS_DISPONIBLES] ), SUM ( FCT_KPI_FLOTA[HORAS_TOTALES] ) )
+		lineageTag: 5119d49f-5307-44e6-a970-b7fc2bb58b16
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Utilizacion %' = DIVIDE ( SUM ( FCT_KPI_FLOTA[HORAS_OPERATIVAS] ), SUM ( FCT_KPI_FLOTA[HORAS_DISPONIBLES] ) )
+		lineageTag: e1aa7c67-8494-4a37-b39d-dc09aebbbee4
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'MTBF h' = DIVIDE ( SUM ( FCT_KPI_FLOTA[HORAS_OPERATIVAS] ), SUM ( FCT_KPI_FLOTA[N_FALLAS] ) )
+		lineageTag: b00f9afd-5757-4058-882a-f66f7a172842
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'MTTR h' =
+			
+			DIVIDE (
+			    SUMX ( FCT_KPI_FLOTA, FCT_KPI_FLOTA[MTTR_H] * FCT_KPI_FLOTA[N_FALLAS] ),
+			    SUM ( FCT_KPI_FLOTA[N_FALLAS] )
+			)
+		lineageTag: 9c6ffb3f-0d44-4a3e-8009-71f36ec15f6f
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column MES
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 915b5d7c-b585-4063-919f-9ea7467d5d69
+		summarizeBy: none
+		sourceColumn: MES
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column EQUIPO_ID
+		dataType: string
+		lineageTag: 04882787-2683-4ae1-a400-b3346d775945
+		summarizeBy: none
+		sourceColumn: EQUIPO_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column HORAS_TOTALES
+		dataType: double
+		lineageTag: 14c0dd94-e063-46ed-8012-0dd07fe4eded
+		summarizeBy: sum
+		sourceColumn: HORAS_TOTALES
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column HORAS_DISPONIBLES
+		dataType: double
+		lineageTag: d3151ad3-dd79-4cf7-b9cc-91da5b92646a
+		summarizeBy: sum
+		sourceColumn: HORAS_DISPONIBLES
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column HORAS_OPERATIVAS
+		dataType: double
+		lineageTag: 69156a1e-2562-4968-9ba6-a4589a3dc591
+		summarizeBy: sum
+		sourceColumn: HORAS_OPERATIVAS
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column DISPONIBILIDAD_PCT
+		dataType: double
+		lineageTag: 1fe2818d-64cc-4ca7-8260-98e48b165e61
+		summarizeBy: sum
+		sourceColumn: DISPONIBILIDAD_PCT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column UTILIZACION_PCT
+		dataType: double
+		lineageTag: d06cfa2c-10ed-448e-8df8-a1e7f3d9d428
+		summarizeBy: sum
+		sourceColumn: UTILIZACION_PCT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column N_FALLAS
+		dataType: double
+		lineageTag: 54e93a6d-b9e2-4cec-b612-9d82a249109b
+		summarizeBy: sum
+		sourceColumn: N_FALLAS
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column MTBF_H
+		dataType: double
+		lineageTag: a34ff407-0c8d-476c-a26b-df25148b94f3
+		summarizeBy: sum
+		sourceColumn: MTBF_H
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column MTTR_H
+		dataType: double
+		lineageTag: a8ebccd0-8c87-45ce-9844-cf4af29210c0
+		summarizeBy: sum
+		sourceColumn: MTTR_H
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column N_CICLOS
+		dataType: double
+		lineageTag: c53ca112-8791-43e1-9a78-baf7dcb8d2e2
+		summarizeBy: sum
+		sourceColumn: N_CICLOS
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column TONELADAS_MOVIDAS
+		dataType: double
+		lineageTag: bad03d00-4ec9-43c6-aa69-9cecb5acdd91
+		summarizeBy: sum
+		sourceColumn: TONELADAS_MOVIDAS
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column TONELADAS_MINERAL
+		dataType: double
+		lineageTag: d05cc104-ba30-4ecf-840a-dd7af93e2f05
+		summarizeBy: sum
+		sourceColumn: TONELADAS_MINERAL
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column CICLO_PROMEDIO_MIN
+		dataType: double
+		lineageTag: b2878385-9fe5-4aeb-b6c0-a1f0b1b4c986
+		summarizeBy: sum
+		sourceColumn: CICLO_PROMEDIO_MIN
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition FCT_KPI_FLOTA = m
+		mode: import
+		source =
+				let
+				    Origen = Snowflake.Databases("aegqcqi-kb35541.snowflakecomputing.com","WH_AIRFLOW",[Implementation="2.0", Role="ROL_POWERBI"]),
+				    MINERIA_Database = Origen{[Name="MINERIA",Kind="Database"]}[Data],
+				    GOLD_Schema = MINERIA_Database{[Name="GOLD",Kind="Schema"]}[Data],
+				    FCT_KPI_FLOTA_Table = GOLD_Schema{[Name="FCT_KPI_FLOTA",Kind="Table"]}[Data]
+				in
+				    FCT_KPI_FLOTA_Table
+
+	annotation PBI_ResultType = Table
+

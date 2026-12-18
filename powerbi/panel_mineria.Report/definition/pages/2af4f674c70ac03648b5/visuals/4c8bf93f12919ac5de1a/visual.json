@@ -1,0 +1,89 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "4c8bf93f12919ac5de1a",
+  "position": {
+    "x": 0,
+    "y": 442.8,
+    "z": 7,
+    "height": 307.40157480314963,
+    "width": 947.40157480314963,
+    "tabOrder": 7
+  },
+  "visual": {
+    "visualType": "waterfallChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Causas"
+                    }
+                  },
+                  "Property": "Causa"
+                }
+              },
+              "queryRef": "Causas.Causa",
+              "nativeQueryRef": "Causa",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Causas"
+                    }
+                  },
+                  "Property": "Efecto por Causa t"
+                }
+              },
+              "queryRef": "Causas.Efecto por Causa t",
+              "nativeQueryRef": "Efecto por Causa t"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "3363f473e18726e9de1d",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Causas"
+              }
+            },
+            "Property": "Causa"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "20d4b955c8e4e7bc3ade",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Causas"
+              }
+            },
+            "Property": "Efecto por Causa t"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

@@ -1,0 +1,117 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "a8215db092d660245bdc",
+  "position": {
+    "x": 948.24,
+    "y": 442.8,
+    "z": 8,
+    "height": 306.71999999999997,
+    "width": 792.72,
+    "tabOrder": 8
+  },
+  "visual": {
+    "visualType": "clusteredColumnChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Calendario"
+                    }
+                  },
+                  "Property": "Mes nombre"
+                }
+              },
+              "queryRef": "Calendario.Mes nombre",
+              "nativeQueryRef": "Mes nombre",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FCT_PRODUCCION_VS_PLAN"
+                    }
+                  },
+                  "Property": "Cobre Real t"
+                }
+              },
+              "queryRef": "FCT_PRODUCCION_VS_PLAN.Cobre Real t",
+              "nativeQueryRef": "Cobre Real t"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FCT_PRODUCCION_VS_PLAN"
+                    }
+                  },
+                  "Property": "Cobre Plan t"
+                }
+              },
+              "queryRef": "FCT_PRODUCCION_VS_PLAN.Cobre Plan t",
+              "nativeQueryRef": "Cobre Plan t"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "b67fcbec01b3ad5bb2b2",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Calendario"
+              }
+            },
+            "Property": "Mes nombre"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "7e3e5aef0ccad5e3cb57",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "FCT_PRODUCCION_VS_PLAN"
+              }
+            },
+            "Property": "Cobre Real t"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "65bcf3549281246d3085",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "FCT_PRODUCCION_VS_PLAN"
+              }
+            },
+            "Property": "Cobre Plan t"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

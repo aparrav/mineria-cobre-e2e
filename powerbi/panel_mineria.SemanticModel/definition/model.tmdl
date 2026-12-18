@@ -1,0 +1,24 @@
+model Model
+	culture: es-MX
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: es-CL
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_QueryOrder = ["FCT_KPI_FLOTA","FCT_PRODUCCION_DIARIA","FCT_PRODUCCION_VS_PLAN"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table FCT_KPI_FLOTA
+ref table FCT_PRODUCCION_DIARIA
+ref table FCT_PRODUCCION_VS_PLAN
+ref table Calendario
+ref table Concentradoras
+ref table Causas
+
+ref cultureInfo es-MX
+

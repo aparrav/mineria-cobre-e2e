@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "panel_mineria"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "2e934671-0d38-4398-a209-3c571a7a2999"
+  }
+}

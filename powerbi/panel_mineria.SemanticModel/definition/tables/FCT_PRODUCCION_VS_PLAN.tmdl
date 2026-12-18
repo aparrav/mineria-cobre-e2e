@@ -1,0 +1,213 @@
+table FCT_PRODUCCION_VS_PLAN
+	lineageTag: 26f5ad09-37d0-4a96-8282-18ddcc6aaedb
+
+	measure 'Cobre Real t' = SUM ( FCT_PRODUCCION_VS_PLAN[COBRE_FINO_REAL_T] )
+		formatString: 0
+		lineageTag: 275f6729-0a91-4e0a-aa1c-6ca305ea6537
+
+	measure 'Cobre Plan t' = SUM ( FCT_PRODUCCION_VS_PLAN[COBRE_FINO_PLAN_T] )
+		formatString: 0
+		lineageTag: c23bd134-5555-4e47-b203-461e9b7a2465
+
+	measure 'Diferencia t' = [Cobre Real t] - [Cobre Plan t]
+		formatString: 0
+		lineageTag: 09d24584-ed3f-41fe-a8fc-f91a876358c9
+
+	measure 'Cumplimiento %' = DIVIDE ( [Cobre Real t], [Cobre Plan t] )   -- total ÷ total, nunca promedio de %
+		formatString: 0.0\ %;-0.0\ %;0.0\ %
+		lineageTag: 11eb06e2-1e49-41e0-8368-e76d0eaf4bd2
+
+	measure 'Efecto Tonelaje t' = SUM ( FCT_PRODUCCION_VS_PLAN[EFECTO_TONELAJE_T] )
+		formatString: 0
+		lineageTag: 3e5821ef-e3e9-47f9-9a41-19f4ee0028eb
+
+	measure 'Efecto Ley t' = SUM ( FCT_PRODUCCION_VS_PLAN[EFECTO_LEY_T] )
+		formatString: 0
+		lineageTag: 407439ea-23e4-489e-9dd9-08fce6e9a837
+
+	measure 'Efecto Recuperacion t' = SUM ( FCT_PRODUCCION_VS_PLAN[EFECTO_RECUPERACION_T] )
+		formatString: 0
+		lineageTag: f648e046-0627-4c31-a570-8be77cbcab1f
+
+	column MES
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 12156fa4-f617-45d6-80c2-93c2660c81c8
+		summarizeBy: none
+		sourceColumn: MES
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column CONCENTRADORA_ID
+		dataType: string
+		lineageTag: 738dc8a2-f0a9-4c95-9d51-57c6c86397b4
+		summarizeBy: none
+		sourceColumn: CONCENTRADORA_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column DIAS_CON_DATO
+		dataType: double
+		lineageTag: 28d1da47-2f71-4f67-b8cc-757d34faf0f3
+		summarizeBy: sum
+		sourceColumn: DIAS_CON_DATO
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column DIAS_MES
+		dataType: double
+		lineageTag: 71106470-70b8-4a0b-806f-e0375de5640e
+		summarizeBy: sum
+		sourceColumn: DIAS_MES
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column TONELADAS_PLAN
+		dataType: double
+		lineageTag: 93f92af9-ca9a-4503-964d-5ba1f34c75ee
+		summarizeBy: sum
+		sourceColumn: TONELADAS_PLAN
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column TONELADAS_REAL
+		dataType: double
+		lineageTag: 63a1b9a6-ed97-479d-9325-e4b380ecc029
+		summarizeBy: sum
+		sourceColumn: TONELADAS_REAL
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column LEY_PLAN_PCT
+		dataType: double
+		lineageTag: e28dc72e-fc82-4b69-9043-1fe561b24765
+		summarizeBy: sum
+		sourceColumn: LEY_PLAN_PCT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column LEY_REAL_PCT
+		dataType: double
+		lineageTag: c06d3d47-0a10-459a-a408-c03160d4854e
+		summarizeBy: sum
+		sourceColumn: LEY_REAL_PCT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column RECUPERACION_PLAN_PCT
+		dataType: double
+		lineageTag: 341e014e-dbac-462c-a3cf-e58976e445ac
+		summarizeBy: sum
+		sourceColumn: RECUPERACION_PLAN_PCT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column RECUPERACION_REAL_PCT
+		dataType: double
+		lineageTag: 54459eb4-c5ac-4e6d-92c7-c5a990661cb5
+		summarizeBy: sum
+		sourceColumn: RECUPERACION_REAL_PCT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column COBRE_FINO_PLAN_T
+		dataType: double
+		lineageTag: f9c327e9-51e3-47e4-88dc-fee50a275c4e
+		summarizeBy: sum
+		sourceColumn: COBRE_FINO_PLAN_T
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column COBRE_FINO_REAL_T
+		dataType: double
+		lineageTag: 74b1acc9-6632-48a4-ba3f-706faeb717c3
+		summarizeBy: sum
+		sourceColumn: COBRE_FINO_REAL_T
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column DIFERENCIA_T
+		dataType: double
+		lineageTag: 0125973c-4bde-4064-91e6-f4ee0f3dfead
+		summarizeBy: sum
+		sourceColumn: DIFERENCIA_T
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column CUMPLIMIENTO_PCT
+		dataType: double
+		lineageTag: bba68581-5d42-484a-8892-4abf9efb4b71
+		summarizeBy: sum
+		sourceColumn: CUMPLIMIENTO_PCT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column EFECTO_TONELAJE_T
+		dataType: double
+		lineageTag: e0fd3745-5974-44e9-81ab-0f772237eb5e
+		summarizeBy: sum
+		sourceColumn: EFECTO_TONELAJE_T
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column EFECTO_LEY_T
+		dataType: double
+		lineageTag: f6c1231f-d3ba-42f4-bc7f-d3eb73425c15
+		summarizeBy: sum
+		sourceColumn: EFECTO_LEY_T
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column EFECTO_RECUPERACION_T
+		dataType: double
+		lineageTag: 5a1a53ab-63d1-4b20-94bc-14fe0da76e10
+		summarizeBy: sum
+		sourceColumn: EFECTO_RECUPERACION_T
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition FCT_PRODUCCION_VS_PLAN = m
+		mode: import
+		source =
+				let
+				    Origen = Snowflake.Databases("aegqcqi-kb35541.snowflakecomputing.com","WH_AIRFLOW",[Implementation="2.0", Role="ROL_POWERBI"]),
+				    MINERIA_Database = Origen{[Name="MINERIA",Kind="Database"]}[Data],
+				    GOLD_Schema = MINERIA_Database{[Name="GOLD",Kind="Schema"]}[Data],
+				    FCT_PRODUCCION_VS_PLAN_Table = GOLD_Schema{[Name="FCT_PRODUCCION_VS_PLAN",Kind="Table"]}[Data]
+				in
+				    FCT_PRODUCCION_VS_PLAN_Table
+
+	annotation PBI_ResultType = Table
+
