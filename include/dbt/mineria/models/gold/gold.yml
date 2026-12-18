@@ -1,0 +1,27 @@
+version: 2
+
+models:
+  - name: fct_produccion_diaria
+    description: "Producción por día y concentradora; ley y recuperación ponderadas."
+    columns:
+      - name: fecha
+        data_tests: [not_null]
+      - name: concentradora_id
+        data_tests: [not_null]
+
+  - name: fct_produccion_vs_plan
+    description: "Real vs plan prorrateado por mes y concentradora, con la diferencia explicada por tonelaje, ley y recuperación."
+    columns:
+      - name: mes
+        data_tests: [not_null]
+      - name: cumplimiento_pct
+        description: "Cobre fino real / plan × 100."
+        data_tests: [not_null]
+
+  - name: fct_kpi_flota
+    description: "Disponibilidad, utilización, MTBF y MTTR por camión y mes."
+    columns:
+      - name: mes
+        data_tests: [not_null]
+      - name: equipo_id
+        data_tests: [not_null]
