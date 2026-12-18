@@ -9,6 +9,9 @@ macro-paths: ["macros"] # dónde están las macros (funciones Jinja reutilizable
 
 models:
   mineria:
-    silver: # todo lo que está en models/silver/ ...
-      +schema: SILVER # ... se crea en el esquema SILVER
-      +materialized: table # ... como tabla (no vista): se consulta rápido desde gold y Power BI
+    silver: # models/silver/ ...
+      +schema: SILVER # ... en el esquema SILVER
+      +materialized: table
+    gold: # models/gold/ ...
+      +schema: GOLD # ... en el esquema GOLD
+      +materialized: table # tablas: Power BI las lee rápido
