@@ -19,13 +19,14 @@
               {
                 "textRuns": [
                   {
-                    "value": "Producción de cobre fino vs plan",
+                    "value": "Cobre Fino vs Plan",
                     "textStyle": {
                       "fontWeight": "bold",
                       "fontSize": "36pt"
                     }
                   }
-                ]
+                ],
+                "horizontalTextAlignment": "center"
               }
             ]
           }

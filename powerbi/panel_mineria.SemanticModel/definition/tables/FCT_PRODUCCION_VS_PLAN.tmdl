@@ -1,19 +1,19 @@
 table FCT_PRODUCCION_VS_PLAN
 	lineageTag: 26f5ad09-37d0-4a96-8282-18ddcc6aaedb
 
-	measure 'Cobre Real t' = SUM ( FCT_PRODUCCION_VS_PLAN[COBRE_FINO_REAL_T] )
+	measure 'Cobre Real (t)' = SUM ( FCT_PRODUCCION_VS_PLAN[COBRE_FINO_REAL_T] )
 		formatString: 0
 		lineageTag: 275f6729-0a91-4e0a-aa1c-6ca305ea6537
 
-	measure 'Cobre Plan t' = SUM ( FCT_PRODUCCION_VS_PLAN[COBRE_FINO_PLAN_T] )
+	measure 'Cobre Plan (t)' = SUM ( FCT_PRODUCCION_VS_PLAN[COBRE_FINO_PLAN_T] )
 		formatString: 0
 		lineageTag: c23bd134-5555-4e47-b203-461e9b7a2465
 
-	measure 'Diferencia t' = [Cobre Real t] - [Cobre Plan t]
+	measure 'Diferencia (t)' = [Cobre Real (t)] - [Cobre Plan (t)]
 		formatString: 0
 		lineageTag: 09d24584-ed3f-41fe-a8fc-f91a876358c9
 
-	measure 'Cumplimiento %' = DIVIDE ( [Cobre Real t], [Cobre Plan t] )   -- total ÷ total, nunca promedio de %
+	measure 'Cumplimiento %' = DIVIDE ( [Cobre Real (t)], [Cobre Plan (t)] )   -- total ÷ total, nunca promedio de %
 		formatString: 0.0\ %;-0.0\ %;0.0\ %
 		lineageTag: 11eb06e2-1e49-41e0-8368-e76d0eaf4bd2
 

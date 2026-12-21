@@ -9,6 +9,15 @@
         "page": "2.4.0"
       },
       "type": "SharedResources"
+    },
+    "customTheme": {
+      "name": "Frontier",
+      "reportVersionAtImport": {
+        "visual": "2.16.0",
+        "report": "3.5.0",
+        "page": "2.4.0"
+      },
+      "type": "SharedResources"
     }
   },
   "objects": {
@@ -48,6 +57,11 @@
           "name": "Fluent2-CY26SU12",
           "path": "BaseThemes/Fluent2-CY26SU12.json",
           "type": "BaseTheme"
+        },
+        {
+          "name": "Frontier",
+          "path": "BuiltInThemes/Frontier.json",
+          "type": "CustomTheme"
         }
       ]
     }
@@ -61,5 +75,6 @@
     "useDefaultAggregateDisplayName": true,
     "customMemoryLimit": "1048576",
     "customTimeoutLimit": "225"
-  }
+  },
+  "linguisticSchemaSyncVersion": 2
 }
