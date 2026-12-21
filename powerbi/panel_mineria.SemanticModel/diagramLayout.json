@@ -1,0 +1,99 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 797.00147787758158,
+            "y": 368.54829275200041
+          },
+          "nodeIndex": "FCT_KPI_FLOTA",
+          "nodeLineageTag": "6e869773-25ca-48fb-bb79-5cc195bed25c",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 2
+        },
+        {
+          "location": {
+            "x": 722.97772661407089,
+            "y": 0
+          },
+          "nodeIndex": "FCT_PRODUCCION_DIARIA",
+          "nodeLineageTag": "9bdd97a7-7d68-4674-a183-90d200971cfa",
+          "size": {
+            "height": 248,
+            "width": 291.78265903679471
+          },
+          "zIndex": 3
+        },
+        {
+          "location": {
+            "x": 0,
+            "y": 401.78354873642587
+          },
+          "nodeIndex": "FCT_PRODUCCION_VS_PLAN",
+          "nodeLineageTag": "26f5ad09-37d0-4a96-8282-18ddcc6aaedb",
+          "size": {
+            "height": 300,
+            "width": 290.37332588955587
+          },
+          "zIndex": 5
+        },
+        {
+          "location": {
+            "x": 0,
+            "y": 0
+          },
+          "nodeIndex": "Calendario",
+          "nodeLineageTag": "77198172-cbc8-4fbb-95c0-811367a9597c",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 4
+        },
+        {
+          "location": {
+            "x": 415.47387626023965,
+            "y": 310.71668951109751
+          },
+          "nodeIndex": "Concentradoras",
+          "nodeLineageTag": "9f798107-665f-49a4-adba-78590470e5b2",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 1
+        },
+        {
+          "location": {
+            "x": 1081.0014778775817,
+            "y": 250.89177436821296
+          },
+          "nodeIndex": "Causas",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "Todas las tablas",
+      "zoomValue": 63.287087723234045,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "Todas las tablas",
+  "defaultDiagram": "Todas las tablas"
+}

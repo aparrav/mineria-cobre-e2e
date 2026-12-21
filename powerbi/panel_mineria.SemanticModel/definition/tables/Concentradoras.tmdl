@@ -1,0 +1,35 @@
+table Concentradoras
+	lineageTag: 9f798107-665f-49a4-adba-78590470e5b2
+
+	column CONCENTRADORA_ID
+		lineageTag: 04af558b-9ada-427c-8a97-b18f62702023
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [CONCENTRADORA_ID]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Nombre
+		lineageTag: 068f172b-81c5-4e39-b3ab-053612228e7c
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Nombre]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Concentradoras = calculated
+		mode: import
+		source =
+				
+				DATATABLE (
+				    "CONCENTRADORA_ID", STRING,
+				    "Nombre", STRING,
+				    {
+				        { "LC",   "Los Colorados" },
+				        { "LS",   "Laguna Seca" },
+				        { "OGP1", "OGP1" }
+				    }
+				)
+
+	annotation PBI_Id = 514c215d070d44d082c5b6271dd321cb
+

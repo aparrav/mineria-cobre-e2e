@@ -1,0 +1,20 @@
+relationship c6dbf563-5b3d-6cf5-58e9-e5191f467724
+	fromColumn: FCT_PRODUCCION_DIARIA.FECHA
+	toColumn: Calendario.Date
+
+relationship 0d95ce04-a7cc-a3bb-97ce-1429dd60013b
+	fromColumn: FCT_PRODUCCION_VS_PLAN.MES
+	toColumn: Calendario.Date
+
+relationship ba4b0e2b-e953-d425-7772-0158ef836aa1
+	fromColumn: FCT_KPI_FLOTA.MES
+	toColumn: Calendario.Date
+
+relationship 46147037-7b45-72ac-6e71-b4dc75b1b848
+	fromColumn: FCT_PRODUCCION_DIARIA.CONCENTRADORA_ID
+	toColumn: Concentradoras.CONCENTRADORA_ID
+
+relationship 4f49b902-d937-daae-895a-1cbd453f13d6
+	fromColumn: FCT_PRODUCCION_VS_PLAN.CONCENTRADORA_ID
+	toColumn: Concentradoras.CONCENTRADORA_ID
+

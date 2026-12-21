@@ -1,0 +1,45 @@
+table Causas
+	lineageTag: 7b39b513-ac19-430b-b33a-eae459bd7dfc
+
+	measure 'Efecto por Causa t' =
+			
+			SWITCH (
+			    SELECTEDVALUE ( Causas[Causa] ),
+			    "Tonelaje",     [Efecto Tonelaje t],
+			    "Ley",          [Efecto Ley t],
+			    "Recuperación", [Efecto Recuperacion t]
+			)
+		lineageTag: 7f68cb60-2db0-4091-8f52-98e02bee6148
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Causa
+		lineageTag: f982ddf0-9705-498b-87bb-afa1e7cff0b2
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Causa]
+		sortByColumn: Orden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Orden
+		formatString: 0
+		lineageTag: af5f331f-2077-4b44-abaf-6a4f7280623c
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Orden]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Causas = calculated
+		mode: import
+		source =
+				
+				DATATABLE (
+				    "Causa", STRING,
+				    "Orden", INTEGER,
+				    { { "Tonelaje", 1 }, { "Ley", 2 }, { "Recuperación", 3 } }
+				)
+
+	annotation PBI_Id = be19fe4583a740daa4e922e3b491bacc
+

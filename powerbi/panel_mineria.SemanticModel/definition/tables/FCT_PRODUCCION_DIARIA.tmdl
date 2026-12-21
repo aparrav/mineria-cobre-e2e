@@ -1,0 +1,85 @@
+table FCT_PRODUCCION_DIARIA
+	lineageTag: 9bdd97a7-7d68-4674-a183-90d200971cfa
+
+	column FECHA
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 23b3fa4f-9bdc-473a-b760-52480c7f85aa
+		summarizeBy: none
+		sourceColumn: FECHA
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column CONCENTRADORA_ID
+		dataType: string
+		lineageTag: f4d4b7b6-7920-468f-8827-0c79e3bd2341
+		summarizeBy: none
+		sourceColumn: CONCENTRADORA_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column HORAS_OPERACION
+		dataType: double
+		lineageTag: 09b1621b-848e-434a-89bc-58612a179951
+		summarizeBy: sum
+		sourceColumn: HORAS_OPERACION
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column TONELADAS_TRATADAS
+		dataType: double
+		lineageTag: 79d3381a-254a-4638-9481-af1ecd23dbfa
+		summarizeBy: sum
+		sourceColumn: TONELADAS_TRATADAS
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column LEY_PCT
+		dataType: double
+		lineageTag: 5cfc9685-59b0-4cbb-8b2d-360f7cb59429
+		summarizeBy: sum
+		sourceColumn: LEY_PCT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column RECUPERACION_PCT
+		dataType: double
+		lineageTag: a807f2cb-dc19-4a89-8201-3e64b810eff3
+		summarizeBy: sum
+		sourceColumn: RECUPERACION_PCT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column COBRE_FINO_T
+		dataType: double
+		lineageTag: ec56feea-66dc-49f8-931f-a44262bc62fc
+		summarizeBy: sum
+		sourceColumn: COBRE_FINO_T
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition FCT_PRODUCCION_DIARIA = m
+		mode: import
+		source =
+				let
+				    Origen = Snowflake.Databases("aegqcqi-kb35541.snowflakecomputing.com","WH_AIRFLOW",[Implementation="2.0", Role="ROL_POWERBI"]),
+				    MINERIA_Database = Origen{[Name="MINERIA",Kind="Database"]}[Data],
+				    GOLD_Schema = MINERIA_Database{[Name="GOLD",Kind="Schema"]}[Data],
+				    FCT_PRODUCCION_DIARIA_Table = GOLD_Schema{[Name="FCT_PRODUCCION_DIARIA",Kind="Table"]}[Data]
+				in
+				    FCT_PRODUCCION_DIARIA_Table
+
+	annotation PBI_ResultType = Table
+
