@@ -1,0 +1,64 @@
+table Calendario
+	lineageTag: 77198172-cbc8-4fbb-95c0-811367a9597c
+	dataCategory: Time
+
+	column Date
+		isKey
+		formatString: Long Date
+		lineageTag: 1c556f7e-8ab2-46c9-a0b7-69575d3d3bc3
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Mes
+		formatString: Long Date
+		lineageTag: f0125484-ffc3-442f-9201-00d6e222c8e2
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Mes]
+		sortByColumn: 'Mes orden'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Mes nombre'
+		lineageTag: cd5571bc-a584-4648-bdfe-3eedd1a500b8
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Mes nombre]
+		sortByColumn: 'Mes orden'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Mes orden'
+		formatString: 0
+		lineageTag: 42a03c94-b2da-46a8-af89-ddde45d88401
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Mes orden]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Calendario = calculated
+		mode: import
+		source =
+				
+				VAR inicio = MIN ( FCT_PRODUCCION_DIARIA[FECHA] )
+				VAR fin    = MAX ( FCT_PRODUCCION_DIARIA[FECHA] )
+				RETURN
+				ADDCOLUMNS (
+				    -- Desde el día 1 del primer mes hasta el último día del último mes:
+				    -- así incluye el día 1 de cada mes, que es la fecha en la columna MES de las tablas mensuales
+				    CALENDAR ( DATE ( YEAR ( inicio ), MONTH ( inicio ), 1 ), EOMONTH ( fin, 0 ) ),
+				    "Mes",       DATE ( YEAR ( [Date] ), MONTH ( [Date] ), 1 ),   -- primer día del mes
+				    "Mes nombre", FORMAT ( [Date], "mmm yyyy" ),                  -- ej: "jul 2026"
+				    "Mes orden",  YEAR ( [Date] ) * 100 + MONTH ( [Date] )        -- 202607: para ordenar los meses
+				)
+
+	annotation PBI_Id = f514d8e3ffc0418ab2936a7e3425313d
+
